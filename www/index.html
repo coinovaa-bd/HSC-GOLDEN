@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17130b">
+<meta name="description" content="Offline HSC question bank">
+<link rel="manifest" href="manifest.webmanifest">
+<title>HSC GOLDEN</title>
+<style>
+:root { --gold:#e7bd59; --gold2:#f8dfa0; --bg:#100f0c; --panel:#201b12; --line:#58451f; --muted:#c0b28e; }
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(circle at 80% 0,#382a13,transparent 38%),var(--bg); color:#f8f2e3; font-family:system-ui,"Noto Sans Bengali",sans-serif; }
+header { position:sticky;top:0;z-index:5; padding:15px 17px; background:#151109ed; border-bottom:1px solid var(--line); }
+.brand { display:flex;align-items:center;gap:11px; }
+.logo { width:43px;height:43px;border-radius:13px; background:linear-gradient(145deg,#ffe9a6,#b17b16); display:grid;place-items:center;color:#211707; font-weight:900;font-size:22px; }
+h1 { margin:0;color:var(--gold2);font-size:18px; }
+.tag { font-size:10px;color:var(--muted); }
+main { max-width:980px;margin:auto;padding:15px; }
+.hero { border:1px solid #806126;border-radius:20px; padding:18px;background:linear-gradient(120deg,#3b2c11,#211b10); }
+.hero h2 { margin:0 0 6px;color:var(--gold2); }
+.hero p { margin:0;color:#d6c69f;font-size:13px; }
+.stats { display:flex;gap:9px;margin-top:15px; }
+.stat { flex:1;padding:10px;border-radius:12px; background:#17130c99;border:1px solid #71551f; }
+.stat b { display:block;color:var(--gold2);font-size:20px; }
+.stat span { font-size:10px;color:var(--muted); }
+.adslot { margin:14px 0;padding:11px;text-align:center; border:1px dashed #725b2a;border-radius:12px; color:#a99870;font-size:11px;background:#17140e; }
+.controls { display:grid;grid-template-columns:1fr 1fr; gap:9px;margin:15px 0; }
+.controls input,.controls select,.field { width:100%;min-width:0;background:var(--panel); border:1px solid var(--line);border-radius:11px; padding:11px;color:white;font:inherit; }
+h3 { font-size:16px;color:var(--gold2);margin:20px 0 10px; }
+.subjects { display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:9px; }
+.subject { background:linear-gradient(145deg,#292216,#19160f); border:1px solid var(--line);border-radius:13px; padding:12px;color:#f8f2e3;text-align:left;cursor:pointer; }
+.subject.active { border-color:var(--gold); box-shadow:0 0 0 1px #e6bd5944; }
+.subject small { display:block;color:var(--muted);margin-top:3px; }
+.tabs { display:flex;gap:7px;overflow:auto;padding-bottom:4px; }
+.tab,.btn { border:1px solid var(--line);background:#211c12; color:#e9d8ac;padding:9px 12px;border-radius:999px; white-space:nowrap;cursor:pointer; }
+.tab.active,.btn.primary { background:linear-gradient(120deg,#f3d989,#bd8a2b); color:#211707;font-weight:700; }
+.card { background:var(--panel);border:1px solid var(--line); border-radius:15px;padding:14px;margin:10px 0; }
+.meta { font-size:11px;color:var(--gold);margin-bottom:8px; }
+.qtitle { font-size:15px;line-height:1.7;margin:0 0 10px; }
+.option { display:block;width:100%;text-align:left;margin:7px 0; padding:10px;border:1px solid #514323;border-radius:9px; background:#211d14;color:#eee4cd;cursor:pointer; }
+.correct { border-color:#55b879;background:#153323; }
+.wrong { border-color:#d66b60;background:#351b18; }
+.answer { display:none;color:#dfd0a8;font-size:13px; line-height:1.7;margin-top:10px; }
+.answer.show { display:block; }
+.row { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+.fav { background:none;border:0;color:var(--gold);font-size:20px; }
+.panel { display:none;border:1px solid var(--line); border-radius:14px;padding:14px;margin-top:18px;background:#1b170f; }
+.panel.open { display:block; }
+.panel input,.panel select,.panel textarea { margin:5px 0; }
+.panel textarea { min-height:90px; }
+.actions { display:flex;gap:8px;flex-wrap:wrap;margin:8px 0; }
+.note { font-size:11px;color:var(--muted);line-height:1.6; }
+.empty { text-align:center;padding:22px;color:var(--muted); border:1px dashed var(--line);border-radius:12px; }
+footer { text-align:center;color:#887c60;font-size:11px;padding:25px 8px; }
+@media(max-width:520px) { .controls { grid-template-columns:1fr; } .stats { gap:6px; } .stat { padding:8px; } .stat b { font-size:17px; } }
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<div class="logo">G</div>
+<div>
+<h1>HSC GOLDEN QUESTION BANK</h1>
+<div class="tag">OFFLINE STUDY • GOLDEN EDITION</div>
+</div>
+</div>
+</header>
+<main>
+<section class="hero">
+<h2>স্বাগতম, শিক্ষার্থী! ✨</h2>
+<p>ইন্টারনেট ছাড়াই প্রশ্ন পড়ো, অনুশীলন করো এবং নিজের প্রস্তুতি যাচাই করো।</p>
+<div class="stats">
+<div class="stat"><b id="count">০</b><span>যুক্ত প্রশ্ন</span></div>
+<div class="stat"><b>৩</b><span>শিক্ষা শাখা</span></div>
+<div class="stat"><b>OFFLINE</b><span>ইন্টারনেট ছাড়াই</span></div>
+</div>
+</section>
+<div class="adslot" id="adSlot">বিজ্ঞাপনের জায়গা • AdMob পরে যুক্ত করা যাবে</div>
+<div class="controls">
+<input id="search" placeholder="প্রশ্ন / অধ্যায় খুঁজুন">
+<select id="branch">
+<option value="">সব শাখা</option>
+<option>বিজ্ঞান</option>
+<option>মানবিক</option>
+<option>ব্যবসায় শিক্ষা</option>
+</select>
+<select id="subjectFilter"><option value="">সব বিষয়</option></select>
+</div>
+<h3>📚 বিষয় নির্বাচন</h3>
+<div class="subjects" id="subjects"></div>
+<div class="row"><h3>প্রশ্ন অনুশীলন</h3><span class="note" id="resultCount"></span></div>
+<div class="tabs">
+<button class="tab active" data-kind="all">সব</button>
+<button class="tab" data-kind="MCQ">MCQ</button>
+<button class="tab" data-kind="CQ">সৃজনশীল</button>
+<button class="tab" data-kind="BOARD">বোর্ড</button>
+<button class="tab" data-kind="fav">⭐ প্রিয়</button>
+</div>
+<div id="list"></div>
+<section class="panel" id="admin">
+<div class="row"><h3 style="margin:0">🔐 অ্যাডমিন প্যানেল</h3><button class="btn" id="closeAdmin">বন্ধ</button></div>
+<p class="note">প্রথম PIN: 1234। এটি শুধু এই ডিভাইসের লোকাল PIN।</p>
+<input class="field" id="newPin" type="password" placeholder="নতুন Admin PIN">
+<button class="btn" id="savePin">PIN পরিবর্তন</button>
+<hr style="border-color:#514323">
+<h3>নতুন প্রশ্ন যোগ করুন</h3>
+<input class="field" id="qSubject" placeholder="বিষয়">
+<select class="field" id="qBranch"><option>বিজ্ঞান</option><option>মানবিক</option><option>ব্যবসায় শিক্ষা</option></select>
+<select class="field" id="qType"><option value="MCQ">MCQ</option><option value="CQ">সৃজনশীল</option><option value="BOARD">বোর্ড প্রশ্ন</option></select>
+<input class="field" id="qChapter" placeholder="অধ্যায় / বোর্ড ও সাল">
+<textarea class="field" id="qText" placeholder="প্রশ্ন লিখুন"></textarea>
+<input class="field" id="opt0" placeholder="ক) অপশন">
+<input class="field" id="opt1" placeholder="খ) অপশন">
+<input class="field" id="opt2" placeholder="গ) অপশন">
+<input class="field" id="opt3" placeholder="ঘ) অপশন">
+<select class="field" id="qAnswer"><option value="0">সঠিক উত্তর: ক</option><option value="1">সঠিক উত্তর: খ</option><option value="2">সঠিক উত্তর: গ</option><option value="3">সঠিক উত্তর: ঘ</option></select>
+<textarea class="field" id="qExplain" placeholder="উত্তর / ব্যাখ্যা"></textarea>
+<div class="actions">
+<button class="btn primary" id="addQuestion">প্রশ্ন সংরক্ষণ</button>
+<button class="btn" id="export">JSON Export</button>
+<button class="btn" id="importBtn">JSON Import</button>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+</div>
+</section>
+<div class="actions"><button class="btn" id="adminLogin">Admin Login</button></div>
+<footer>HSC GOLDEN • লোকাল অফলাইন ডেটা • বিজ্ঞাপন ঐচ্ছিক</footer>
+</main>
+<script src="questions.js"></script>
+<script>
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const subjects = [
+["বাংলা ১ম পত্র","মানবিক"],
+["বাংলা ২য় পত্র","মানবিক"],
+["English 1st Paper","সকল শাখা"],
+["English 2nd Paper","সকল শাখা"],
+["তথ্য ও যোগাযোগ প্রযুক্তি","সকল শাখা"],
+["পদার্থবিজ্ঞান ১ম পত্র","বিজ্ঞান"],
+["পদার্থবিজ্ঞান ২য় পত্র","বিজ্ঞান"],
+["রসায়ন ১ম পত্র","বিজ্ঞান"],
+["রসায়ন ২য় পত্র","বিজ্ঞান"],
+["জীববিজ্ঞান ১ম পত্র","বিজ্ঞান"],
+["জীববিজ্ঞান ২য় পত্র","বিজ্ঞান"],
+["উচ্চতর গণিত ১ম পত্র","বিজ্ঞান"],
+["উচ্চতর গণিত ২য় পত্র","বিজ্ঞান"],
+["হিসাববিজ্ঞান ১ম পত্র","ব্যবসায় শিক্ষা"],
+["হিসাববিজ্ঞান ২য় পত্র","ব্যবসায় শিক্ষা"],
+["ব্যবসায় সংগঠন ও ব্যবস্থাপনা","ব্যবসায় শিক্ষা"],
+["ফিন্যান্স, ব্যাংকিং ও বিমা","ব্যবসায় শিক্ষা"],
+["উৎপাদন ব্যবস্থাপনা ও বিপণন","ব্যবসায় শিক্ষা"],
+["অর্থনীতি","মানবিক"],
+["পৌরনীতি ও সুশাসন","মানবিক"],
+["ইতিহাস","মানবিক"],
+["ভূগোল","মানবিক"],
+["সমাজবিজ্ঞান","মানবিক"]
+];
+let questions = Array.isArray(window.HSC_QUESTIONS) ? window.HSC_QUESTIONS : [];
+try {
+const saved = JSON.parse(localStorage.getItem("hsc_golden_questions") || "null");
+if (Array.isArray(saved)) questions = saved;
+} catch(e) {}
+let fav = new Set(JSON.parse(localStorage.getItem("hsc_golden_favs") || "[]"));
+let selected = "";
+let kind = "all";
+const $ = id => document.getElementById(id);
+function persist() {
+localStorage.setItem("hsc_golden_questions", JSON.stringify(questions));
+$("count").textContent = bn(questions.length);
+}
+function initSubjects() {
+subjects.forEach(([s,b]) => {
+let el = document.createElement("button");
+el.className = "subject";
+el.innerHTML = `<b>${s}</b><small>${b}</small>`;
+el.onclick = () => { selected = selected === s ? "" : s; $("subjectFilter").value = selected; render(); };
+$("subjects").append(el);
+let o = document.createElement("option");
+o.value = s; o.textContent = s;
+$("subjectFilter").append(o);
+});
+}
+document.querySelectorAll(".tab").forEach(b => {
+b.onclick = () => {
+document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+b.classList.add("active");
+kind = b.dataset.kind;
+render();
+};
+});
+$("subjectFilter").onchange = () => { selected = $("subjectFilter").value; render(); };
+$("search").oninput = render;
+$("branch").onchange = render;
+function render() {
+document.querySelectorAll(".subject").forEach((x,i) => x.classList.toggle("active", subjects[i][0] === selected));
+let term = $("search").value.toLowerCase();
+let br = $("branch").value;
+let data = questions.filter(q =>
+(!selected || q.subject === selected) &&
+(!br || q.branch === br || q.branch === "সকল শাখা") &&
+(kind === "all" || (kind === "fav" && fav.has(q.id)) || (kind !== "fav" && q.type === kind)) &&
+((q.question || "").toLowerCase().includes(term) || (q.subject || "").toLowerCase().includes(term) || (q.chapter || "").toLowerCase().includes(term))
+);
+$("resultCount").textContent = bn(data.length) + "টি";
+$("list").innerHTML = "";
+if (!data.length) { $("list").innerHTML = '<div class="empty">এই ফিল্টারে কোনো প্রশ্ন নেই।</div>'; return; }
+data.forEach(q => {
+let d = document.createElement("article");
+d.className = "card";
+let options = Array.isArray(q.options) && q.options.length ? '<div>' + q.options.map((o,i) => `<button class="option" data-i="${i}">${"কখগঘ"[i] || i+1}. ${o}</button>`).join("") + '</div>' : "";
+d.innerHTML = `
+<div class="row">
+<div class="meta">${q.subject || ""} • ${q.chapter || ""} • ${q.type || ""}</div>
+<button class="fav">${fav.has(q.id) ? "★" : "☆"}</button>
+</div>
+<h4 class="qtitle">${q.question || ""}</h4>
+${options}
+<div class="answer">${q.options && q.answer !== undefined ? "সঠিক উত্তর: " + q.options[q.answer] + "। " : ""}${q.explanation || ""}</div>
+<button class="btn">উত্তর / ব্যাখ্যা দেখুন</button>
+`;
+d.querySelector(".fav").onclick = () => {
+fav.has(q.id) ? fav.delete(q.id) : fav.add(q.id);
+localStorage.setItem("hsc_golden_favs", JSON.stringify([...fav]));
+render();
+};
+let a = d.querySelector(".answer");
+d.querySelector(".btn").onclick = () => a.classList.toggle("show");
+d.querySelectorAll(".option").forEach(o => {
+o.onclick = () => {
+d.querySelectorAll(".option").forEach(x => x.classList.remove("correct","wrong"));
+o.classList.add(+o.dataset.i === +q.answer ? "correct" : "wrong");
+a.classList.add("show");
+};
+});
+$("list").append(d);
+});
+}
+function adminOpen() {
+let pin = localStorage.getItem("hsc_golden_pin") || "1234";
+let entered = prompt("Admin PIN লিখুন");
+if (entered === pin) { $("admin").classList.add("open"); }
+else if (entered !== null) { alert("ভুল PIN"); }
+}
+$("adminLogin").onclick = adminOpen;
+$("closeAdmin").onclick = () => $("admin").classList.remove("open");
+$("savePin").onclick = () => {
+let p = $("newPin").value;
+if (p.length < 4) return alert("কমপক্ষে ৪ অক্ষরের PIN দিন");
+localStorage.setItem("hsc_golden_pin", p);
+$("newPin").value = "";
+alert("PIN পরিবর্তন হয়েছে");
+};
+$("addQuestion").onclick = () => {
+let subject = $("qSubject").value.trim();
+let question = $("qText").value.trim();
+let type = $("qType").value;
+if (!subject || !question) return alert("বিষয় ও প্রশ্ন লিখুন");
+let q = { id: "local_" + Date.now(), subject, branch: $("qBranch").value, type, chapter: $("qChapter").value, question, explanation: $("qExplain").value };
+if (type === "MCQ") {
+q.options = [0,1,2,3].map(i => $("opt" + i).value.trim());
+if (q.options.some(x => !x)) return alert("MCQ-এর চারটি অপশন পূরণ করুন");
+q.answer = +$("qAnswer").value;
+}
+questions.push(q);
+persist();
+render();
+alert("প্রশ্ন সংরক্ষিত হয়েছে");
+};
+$("export").onclick = () => {
+let blob = new Blob([JSON.stringify(questions,null,2)], {type:"application/json"});
+let a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "hsc-golden-questions.json";
+a.click();
+URL.revokeObjectURL(a.href);
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = async e => {
+let f = e.target.files[0];
+if (!f) return;
+try {
+let arr = JSON.parse(await f.text());
+if (!Array.isArray(arr)) throw Error();
+let valid = arr.filter(x => x && x.subject && x.question && x.type);
+questions = questions.concat(valid.map((x,i) => ({ ...x, id: x.id || "import_" + Date.now() + "_" + i })));
+persist();
+render();
+alert(bn(valid.length) + "টি প্রশ্ন Import হয়েছে");
+} catch(err) { alert("JSON ফাইলটি সঠিক নয়।"); }
+e.target.value = "";
+};
+initSubjects();
+persist();
+render();
+if ("serviceWorker" in navigator) {
+window.addEventListener("load", () => {
+navigator.serviceWorker.register("./sw.js").catch(() => {});
+});
+}
+</script>
+</body>
+                                                             </html>
