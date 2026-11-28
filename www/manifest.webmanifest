@@ -1,0 +1,10 @@
+{
+  "name": "HSC Golden Question Bank",
+  "short_name": "HSC Golden",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#100f0c",
+  "theme_color": "#17130b",
+  "description": "Offline HSC question bank",
+  "icons": []
+}
