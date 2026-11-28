@@ -1,4 +1,4 @@
-const subjects = [
+const qsubjects = [
   ["তথ্য ও যোগাযোগ প্রযুক্তি", "সকল শাখা"],
   ["পদার্থবিজ্ঞান ১ম পত্র", "বিজ্ঞান"],
   ["পদার্থবিজ্ঞান ২য় পত্র", "বিজ্ঞান"],
@@ -52,8 +52,8 @@ const distractors = [
 
 const questions = [];
 
-for (let s = 0; s < subjects.length; s++) {
-  const [subject, branch] = subjects[s];
+for (let s = 0; s < qsubjects.length; s++) {
+  const [subject, branch] = qsubjects[s];
 
   for (let i = 0; i < 30; i++) {
     const concept = concepts[(s * 3 + i) % concepts.length];
