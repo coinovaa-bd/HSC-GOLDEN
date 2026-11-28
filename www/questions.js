@@ -21,7 +21,7 @@ const qsubjects = [
   ["ভূগোল", "মানবিক"]
 ];
 
-const concepts = [
+const qconcepts = [
   ["HTML", "ওয়েব পেজের কাঠামো তৈরির মার্কআপ ভাষা"],
   ["CSS", "ওয়েব পেজের নকশা ও বিন্যাস নির্ধারণের ভাষা"],
   ["URL", "ইন্টারনেটে কোনো সম্পদের ঠিকানা"],
@@ -39,7 +39,7 @@ const concepts = [
   ["মানচিত্র", "ভূপৃষ্ঠের প্রতীকী সমতল উপস্থাপন"]
 ];
 
-const distractors = [
+const qdistractors = [
   "URL",
   "অ্যালগরিদম",
   "IP Address",
@@ -50,21 +50,21 @@ const distractors = [
   "ডেটাবেজ"
 ];
 
-const questions = [];
+const qquestions = [];
 
 for (let s = 0; s < qsubjects.length; s++) {
   const [subject, branch] = qsubjects[s];
 
   for (let i = 0; i < 30; i++) {
-    const concept = concepts[(s * 3 + i) % concepts.length];
+    const concept = qconcepts[(s * 3 + i) % qconcepts.length];
     const options = [
-      distractors[(i + 1) % distractors.length],
-      distractors[(i + 3) % distractors.length],
+      qdistractors[(i + 1) % qdistractors.length],
+      qdistractors[(i + 3) % qdistractors.length],
       concept[0],
-      distractors[(i + 5) % distractors.length]
+      qdistractors[(i + 5) % qdistractors.length]
     ];
     const answer = 2;
-    questions.push({
+    qquestions.push({
       id: `mcq_${s}_${i}`,
       subject,
       branch,
@@ -78,8 +78,8 @@ for (let s = 0; s < qsubjects.length; s++) {
   }
 
   for (let i = 0; i < 30; i++) {
-    const concept = concepts[(s * 5 + i) % concepts.length];
-    questions.push({
+    const concept = qconcepts[(s * 5 + i) % qconcepts.length];
+    qquestions.push({
       id: `cq_${s}_${i}`,
       subject,
       branch,
@@ -91,8 +91,8 @@ for (let s = 0; s < qsubjects.length; s++) {
   }
 
   for (let i = 0; i < 30; i++) {
-    const concept = concepts[(s * 7 + i) % concepts.length];
-    questions.push({
+    const concept = qconcepts[(s * 7 + i) % qconcepts.length];
+    qquestions.push({
       id: `board_${s}_${i}`,
       subject,
       branch,
@@ -104,4 +104,4 @@ for (let s = 0; s < qsubjects.length; s++) {
   }
 }
 
-window.HSC_QUESTIONS = questions;
+window.HSC_QUESTIONS = qquestions;
