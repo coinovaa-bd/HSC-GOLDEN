@@ -26,4 +26,24 @@ const qconceptsBySubject = {
 const qquestions = [];
 for (let s = 0; s < qsubjects.length; s++) {
   const [subject, branch] = qsubjects[s];
-  const concepts = q
+    const concepts = qconceptsBySubject[subject] || qconceptsBySubject["তথ্য ও যোগাযোগ প্রযুক্তি"];
+  const terms = concepts.map(c => c[0]);
+  for (let i = 0; i < 30; i++) {
+    const concept = concepts[i % concepts.length];
+    const d1 = terms[(i + 1) % terms.length];
+    const d2 = terms[(i + 3) % terms.length];
+    const d3 = terms[(i + 5) % terms.length];
+    const options = [d1, d2, concept[0], d3];
+    const answer = 2;
+    qquestions.push({ id: `mcq_${s}_${i}`, subject, branch, type: "MCQ", chapter: "অনুশীলনী", question: `${concept[1]}—এটি কোন ধারণা বা পরিভাষার সংজ্ঞা?`, options, answer, explanation: `${concept[0]}: ${concept[1]}।` });
+  }
+  for (let i = 0; i < 30; i++) {
+    const concept = concepts[(i + 2) % concepts.length];
+    qquestions.push({ id: `cq_${s}_${i}`, subject, branch, type: "CQ", chapter: "সৃজনশীল অনুশীলন", question: `${concept[0]} কী? এর বৈশিষ্ট্য ও ব্যবহার উদাহরণসহ ব্যাখ্যা করো।`, explanation: `নমুনা উত্তরে ${concept[1]}-এর ব্যাখ্যা, বৈশিষ্ট্য ও প্রাসঙ্গিক উদাহরণ লিখবে।` });
+  }
+  for (let i = 0; i < 30; i++) {
+    const concept = concepts[(i + 4) % concepts.length];
+    qquestions.push({ id: `board_${s}_${i}`, subject, branch, type: "BOARD", chapter: "বোর্ড-ধাঁচের অনুশীলন", question: `${concept[0]} বিষয়ক একটি বাস্তব উদাহরণ উল্লেখ করে এর গুরুত্ব মূল্যায়ন করো।`, explanation: `নমুনা উত্তরে ${concept[1]}-এর যথাযথ ব্যাখ্যা, যুক্তি ও উদাহরণ দিতে হবে।` });
+  }
+}
+window.HSC_QUESTIONS = qquestions;
