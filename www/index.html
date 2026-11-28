@@ -157,7 +157,7 @@ const subjects = [
 let questions = Array.isArray(window.HSC_QUESTIONS) ? window.HSC_QUESTIONS : [];
 try {
 const saved = JSON.parse(localStorage.getItem("hsc_golden_questions") || "null");
-if (Array.isArray(saved)) questions = saved;
+if (Array.isArray(saved) && saved.length > 0) questions = saved;
 } catch(e) {}
 let fav = new Set(JSON.parse(localStorage.getItem("hsc_golden_favs") || "[]"));
 let selected = "";
