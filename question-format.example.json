@@ -1,0 +1,43 @@
+[
+  {
+    "id": "sample1",
+    "subject": "তথ্য ও যোগাযোগ প্রযুক্তি",
+    "branch": "সকল শাখা",
+    "type": "MCQ",
+    "chapter": "HTML",
+    "question": "HTML-এর পূর্ণরূপ কোনটি?",
+    "options": [
+      "HyperText Markup Language",
+      "HighText Machine Language",
+      "Hyper Transfer Main Link",
+      "Home Tool Markup Language"
+    ],
+    "answer": 0,
+    "explanation": "HTML-এর পূর্ণরূপ HyperText Markup Language।"
+  },
+  {
+    "id": "sample2",
+    "subject": "পদার্থবিজ্ঞান ১ম পত্র",
+    "branch": "বিজ্ঞান",
+    "type": "MCQ",
+    "chapter": "ভৌতজগৎ ও পরিমাপ",
+    "question": "দৈর্ঘ্যের SI একক কোনটি?",
+    "options": [
+      "সেকেন্ড",
+      "মিটার",
+      "কিলোগ্রাম",
+      "অ্যাম্পিয়ার"
+    ],
+    "answer": 1,
+    "explanation": "দৈর্ঘ্যের SI একক মিটার।"
+  },
+  {
+    "id": "sample3",
+    "subject": "বাংলা ১ম পত্র",
+    "branch": "মানবিক",
+    "type": "CQ",
+    "chapter": "সাহিত্যপাঠ",
+    "question": "পাঠ্য গদ্যের মূলভাব বিশ্লেষণ করে লেখকের বক্তব্য ব্যাখ্যা করো।",
+    "explanation": "উত্তরে মূলভাব, প্রাসঙ্গিক উদাহরণ ও লেখকের বক্তব্য ধারাবাহিকভাবে উপস্থাপন করবে।"
+  }
+]
